@@ -1,0 +1,299 @@
+/* ─── Pricing Section ────────────────────────────────────────── */
+#pricing {
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    rgba(17, 76, 90, 0.08) 100%
+  );
+}
+
+/* ─── Controls Row ───────────────────────────────────────────── */
+.pricing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  flex-wrap: wrap;
+}
+
+/* ─── Billing Toggle ─────────────────────────────────────────── */
+.billing-toggle {
+  display: inline-flex;
+  background: rgba(17, 76, 90, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 2px;
+}
+
+.billing-btn {
+  position: relative;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-med);
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.billing-btn.active {
+  background: linear-gradient(135deg, var(--color-forsythia), var(--color-saffron));
+  color: var(--color-surface);
+  font-weight: var(--fw-semi);
+}
+
+.save-badge {
+  font-size: 0.65rem;
+  font-weight: var(--fw-bold);
+  background: var(--color-nocturnal);
+  color: var(--color-forsythia);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 200, 1, 0.25);
+  letter-spacing: 0.05em;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.billing-btn.active .save-badge {
+  background: rgba(23, 40, 54, 0.5);
+  color: var(--color-surface);
+}
+
+/* ─── Currency Selector ──────────────────────────────────────── */
+.currency-selector {
+  display: inline-flex;
+  background: rgba(17, 76, 90, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 2px;
+}
+
+.currency-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-med);
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.currency-btn.active {
+  background: var(--color-nocturnal);
+  color: var(--color-forsythia);
+  border: 1px solid rgba(255, 200, 1, 0.25);
+}
+
+/* ─── Pricing Grid ───────────────────────────────────────────── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+/* ─── Pricing Card ───────────────────────────────────────────── */
+.pricing-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background var(--dur-slow) var(--ease-out);
+}
+
+.pricing-card:hover {
+  border-color: rgba(255, 200, 1, 0.2);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+/* Featured card */
+.pricing-card--featured {
+  border-color: rgba(255, 200, 1, 0.35);
+  box-shadow: 0 0 0 1px rgba(255, 200, 1, 0.12), var(--shadow-glow);
+  transform: scale(1.02);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 200, 1, 0.04) 0%,
+    var(--color-bg-card) 30%
+  );
+}
+
+.pricing-card--featured::before {
+  background: linear-gradient(90deg, var(--color-forsythia), var(--color-saffron));
+}
+
+.pricing-card--featured:hover {
+  transform: scale(1.02) translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(255, 200, 1, 0.2), var(--shadow-glow), var(--shadow-lg);
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-surface);
+  background: linear-gradient(90deg, var(--color-forsythia), var(--color-saffron));
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+  align-self: flex-start;
+}
+
+.pricing-card-inner {
+  padding: var(--space-8);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pricing-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tier-badge {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ─── Price Display (Isolated, mutation-safe) ─────────────────── */
+.price-display {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1;
+}
+
+/* Symbol + amount are separate text nodes for isolated mutation */
+.price-symbol {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-arctic);
+  line-height: 1.2;
+  padding-top: 4px;
+  /* Will-change isolated to this element only */
+  will-change: contents;
+  contain: content;
+}
+
+.price-amount {
+  font-size: clamp(var(--fs-3xl), 4vw, 3.5rem);
+  font-weight: var(--fw-black);
+  color: var(--color-arctic);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  /* Will-change isolated to this element only */
+  will-change: contents;
+  contain: content;
+}
+
+.price-period {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  padding-top: var(--space-3);
+  padding-left: 2px;
+  align-self: flex-end;
+}
+
+.tier-desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-loose);
+}
+
+/* ─── Feature List ───────────────────────────────────────────── */
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-snug);
+}
+
+.feature-item--muted {
+  color: var(--color-text-muted);
+}
+
+.feature-check {
+  color: var(--color-forsythia);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feature-cross {
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ─── Pricing Button ─────────────────────────────────────────── */
+.pricing-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-card:last-child { grid-column: span 2; max-width: 420px; margin-inline: auto; width: 100%; }
+  .pricing-card--featured { transform: none; }
+  .pricing-card--featured:hover { transform: translateY(-4px); }
+}
+
+@media (max-width: 640px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card:last-child { grid-column: span 1; max-width: 100%; }
+  .pricing-controls { flex-direction: column; gap: var(--space-4); }
+}

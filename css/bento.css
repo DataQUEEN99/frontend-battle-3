@@ -1,0 +1,384 @@
+/* ─── Bento / Feature Section ────────────────────────────────── */
+#bento {
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    rgba(17, 76, 90, 0.12) 50%,
+    var(--color-surface) 100%
+  );
+}
+
+/* ─── Bento Grid (Desktop) ────────────────────────────────────── */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: var(--space-4);
+}
+
+/* Card sizing */
+.bento-card--large {
+  grid-column: span 5;
+  grid-row: span 2;
+}
+.bento-card--medium {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+.bento-card--tall {
+  grid-column: span 3;
+  grid-row: span 2;
+}
+.bento-card--small {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+
+/* Card base */
+.bento-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  will-change: transform;
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(255, 200, 1, 0.06) 0%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.bento-card:hover,
+.bento-card.active {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.bento-card:hover::before,
+.bento-card.active::before {
+  opacity: 1;
+}
+
+.bento-card-inner {
+  padding: var(--space-8);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bento-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(17, 76, 90, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-forsythia);
+  flex-shrink: 0;
+  transition: background-color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out);
+}
+
+.bento-card:hover .bento-icon,
+.bento-card.active .bento-icon {
+  background: rgba(255, 200, 1, 0.12);
+  border-color: rgba(255, 200, 1, 0.3);
+}
+
+.bento-title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-arctic);
+  line-height: var(--lh-snug);
+}
+
+.bento-body {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-loose);
+  flex: 1;
+}
+
+.bento-tag {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+  margin-top: auto;
+}
+
+/* ─── Canvas Demo ─────────────────────────────────────────────── */
+.bento-canvas-demo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-4) 0;
+}
+
+.demo-node {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.demo-node--start    { background: rgba(17, 76, 90, 0.5); border-color: var(--color-nocturnal); color: var(--color-mint); }
+.demo-node--process  { background: rgba(255, 200, 1, 0.08); border-color: rgba(255, 200, 1, 0.3); color: var(--color-forsythia); }
+.demo-node--ai       { background: rgba(255, 153, 50, 0.1); border-color: rgba(255, 153, 50, 0.35); color: var(--color-saffron); }
+.demo-node--end      { background: rgba(39, 201, 63, 0.08); border-color: rgba(39, 201, 63, 0.3); color: #27C93F; }
+
+.demo-connector {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-nocturnal), var(--color-forsythia));
+  position: relative;
+  flex-shrink: 0;
+}
+
+.demo-connector::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--color-forsythia);
+  border-top: 1.5px solid var(--color-forsythia);
+  transform: rotate(45deg);
+}
+
+/* ─── Pulse Demo ─────────────────────────────────────────────── */
+.bento-pulse-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) 0;
+  position: relative;
+  height: 80px;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--color-forsythia);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse-expand 2s ease-out infinite;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--color-saffron);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: pulse-expand 2s ease-out infinite 0.4s;
+}
+
+@keyframes pulse-expand {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pulse-core {
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--color-forsythia);
+  background: rgba(255, 200, 1, 0.1);
+  border: 1px solid rgba(255, 200, 1, 0.3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  letter-spacing: 0.18em;
+}
+
+/* ─── Stats Demo ─────────────────────────────────────────────── */
+.bento-stats-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.mini-stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.mini-stat-val {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-forsythia);
+  line-height: 1;
+}
+
+.mini-stat-label {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.mini-stat-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 48px;
+}
+
+.mini-bar {
+  flex: 1;
+  height: calc(var(--fill) * 1);
+  max-height: 48px;
+  min-height: 8px;
+  background: linear-gradient(to top, var(--color-forsythia), var(--color-saffron));
+  border-radius: 3px 3px 0 0;
+  opacity: 0.8;
+  transition: height var(--dur-slower) var(--ease-out);
+}
+
+/* ─── Accordion (Mobile) ─────────────────────────────────────── */
+.bento-accordion {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accordion-item {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.accordion-item.active {
+  border-color: var(--color-border-hover);
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  background: transparent;
+  cursor: pointer;
+  gap: var(--space-4);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.accordion-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.accordion-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.accordion-icon-wrap {
+  width: 40px;
+  height: 40px;
+  background: rgba(17, 76, 90, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-forsythia);
+  flex-shrink: 0;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.accordion-item.active .accordion-icon-wrap {
+  background: rgba(255, 200, 1, 0.12);
+  border-color: rgba(255, 200, 1, 0.3);
+}
+
+.accordion-trigger-title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semi);
+  color: var(--color-arctic);
+}
+
+.accordion-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: transform var(--dur-slow) var(--ease-in-out),
+              color var(--dur-base) var(--ease-out);
+}
+
+.accordion-item.active .accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--color-forsythia);
+}
+
+.accordion-panel {
+  overflow: hidden;
+  height: 0;
+  transition: height var(--dur-slower) var(--ease-in-out);
+}
+
+.accordion-panel-inner {
+  padding: 0 var(--space-6) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accordion-body {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--lh-loose);
+}
+
+.accordion-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ─── Responsive Breakpoint ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  .bento-card--large   { grid-column: span 6; }
+  .bento-card--medium  { grid-column: span 6; }
+  .bento-card--tall    { grid-column: span 6; }
+  .bento-card--small   { grid-column: span 6; }
+}
+
+@media (max-width: 768px) {
+  .bento-grid { display: none; }
+  .bento-accordion { display: flex; }
+}

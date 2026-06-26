@@ -1,0 +1,160 @@
+/* ─── Entry Animations (<500ms TTI budget) ───────────────────── */
+
+/* Fade-up utility */
+.anim-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.anim-fade-up.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays (max 480ms, within 500ms budget) */
+.anim-delay-1 { transition-delay: 60ms; }
+.anim-delay-2 { transition-delay: 120ms; }
+.anim-delay-3 { transition-delay: 180ms; }
+.anim-delay-4 { transition-delay: 240ms; }
+.anim-delay-5 { transition-delay: 300ms; }
+.anim-delay-6 { transition-delay: 360ms; }
+
+/* Scale-in */
+.anim-scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 380ms var(--ease-out),
+    transform 380ms var(--ease-spring);
+}
+
+.anim-scale-in.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Slide from left */
+.anim-slide-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.anim-slide-left.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide from right */
+.anim-slide-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.anim-slide-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ─── Page load hero reveal (runs on DOMContentLoaded) ──────── */
+/* Hero badge — first element, starts immediately */
+.hero-badge {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: hero-badge-in 300ms var(--ease-out) 50ms forwards;
+}
+
+@keyframes hero-badge-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero heading */
+.hero-heading {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: hero-text-in 380ms var(--ease-out) 120ms forwards;
+}
+
+@keyframes hero-text-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero sub */
+.hero-subheader {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: hero-text-in 360ms var(--ease-out) 200ms forwards;
+}
+
+/* Hero CTA row */
+.hero-cta-row {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-text-in 340ms var(--ease-out) 270ms forwards;
+}
+
+/* Hero terminal */
+.hero-terminal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  animation: hero-terminal-in 420ms var(--ease-out) 350ms forwards;
+}
+
+@keyframes hero-terminal-in {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  opacity: 0;
+  animation: hero-text-in 300ms var(--ease-out) 480ms forwards;
+}
+
+/* ─── Pricing value swap (no-flash transition) ───────────────── */
+/* The price-symbol and price-amount use CSS contain: content
+   to prevent layout recalculation from propagating up.
+   JS animates only those isolated nodes. */
+.price-updating .price-symbol,
+.price-updating .price-amount {
+  /* Micro-fade for legibility, imperceptible flicker prevention */
+  animation: price-swap 180ms var(--ease-out) forwards;
+}
+
+@keyframes price-swap {
+  0%   { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* ─── Node Canvas Shimmer ───────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Gradient border animation ─────────────────────────────── */
+@keyframes border-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Reduced motion override ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html { scroll-behavior: auto; }
+}
